@@ -1,0 +1,580 @@
+/* Close — the website wears the app's evening.
+   Every colour and surface below is lifted from CloseTheme.swift:
+   dusk gradient 0.08,0.08,0.10 → 0.10,0.08,0.12; rose glow 0.64,0.47,0.52;
+   morning slate 0.46,0.55,0.66; glass surfaces at white 4/6/12/20%. */
+
+:root {
+    color-scheme: dark;
+
+    --dusk-0: #141419;
+    --dusk-1: #1a141f;
+    --rose: #a37885;
+    --slate: #758ca8;
+
+    --text: rgba(255, 255, 255, 0.85);
+    --muted: rgba(255, 255, 255, 0.55);
+    --tertiary: rgba(255, 255, 255, 0.38);
+
+    --glass-fill: rgba(255, 255, 255, 0.04);
+    --glass-border: rgba(255, 255, 255, 0.06);
+    --button-fill: rgba(255, 255, 255, 0.12);
+    --button-border: rgba(255, 255, 255, 0.2);
+
+    --radius-card: 20px;
+    --radius-button: 26px;
+    --radius-panel: 26px;
+
+    --max-width: 600px;
+    --font: system-ui, -apple-system, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+    --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, monospace;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 17px;
+}
+
+body {
+    font-family: var(--font);
+    background: linear-gradient(180deg, var(--dusk-0), var(--dusk-1)) fixed;
+    color: var(--text);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    min-height: 100vh;
+}
+
+main {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 4.5rem 1.5rem 5rem;
+    position: relative;
+}
+
+/* A whisper of dusk-rose light behind the header, like the panel's mood glow. */
+main::before {
+    content: "";
+    position: absolute;
+    top: -8rem;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(44rem, 100vw);
+    height: 34rem;
+    background: radial-gradient(closest-side, rgba(163, 120, 133, 0.14), rgba(163, 120, 133, 0.04) 55%, transparent);
+    pointer-events: none;
+}
+
+::selection {
+    background: rgba(163, 120, 133, 0.35);
+}
+
+/* Header */
+header {
+    text-align: center;
+    margin-bottom: 3.5rem;
+    position: relative;
+}
+
+.icon {
+    width: 72px;
+    height: 72px;
+    margin: 0 auto 1.5rem;
+    color: var(--text);
+}
+
+.icon svg {
+    width: 100%;
+    height: 100%;
+}
+
+h1 {
+    font-size: 1.9rem;
+    font-weight: 300;
+    letter-spacing: 0.02em;
+    color: var(--text);
+    margin-bottom: 0.6rem;
+}
+
+/* The app's day-indicator voice: lowercase, monospaced, widely tracked. */
+.tagline {
+    font-family: var(--mono);
+    font-weight: 300;
+    font-size: 0.8rem;
+    letter-spacing: 0.35em;
+    text-transform: lowercase;
+    color: var(--tertiary);
+}
+
+/* Sections */
+section {
+    margin-bottom: 4rem;
+    position: relative;
+}
+
+h2 {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--tertiary);
+    margin-bottom: 1.5rem;
+}
+
+/* ---------- The panel (signature) ---------- */
+
+.hero {
+    margin-bottom: 4.5rem;
+}
+
+.panel {
+    position: relative;
+    max-width: 400px;
+    margin: 0 auto;
+    padding: 1.9rem 1.75rem 1.6rem;
+    background:
+        radial-gradient(120% 90% at 50% 0%, rgba(163, 120, 133, 0.16), rgba(163, 120, 133, 0.04) 45%, transparent 70%),
+        radial-gradient(140% 120% at 0% 0%, #262033, #141419);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-panel);
+    box-shadow:
+        0 24px 60px rgba(0, 0, 0, 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    overflow: hidden;
+    transform-origin: 50% 60%;
+}
+
+.panel::after {
+    /* anchoring shade at the base, as in the app */
+    content: "";
+    position: absolute;
+    inset: 50% 0 0 0;
+    background: linear-gradient(transparent, rgba(0, 0, 0, 0.2));
+    pointer-events: none;
+}
+
+.panel-handle {
+    width: 36px;
+    height: 4px;
+    border-radius: 2px;
+    background: rgba(255, 255, 255, 0.15);
+    margin: 0 auto 1.4rem;
+}
+
+.panel-day {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    color: var(--tertiary);
+    margin-bottom: 0.2rem;
+}
+
+.panel-title {
+    font-size: 1.25rem;
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: 1.6rem;
+}
+
+.panel-eyebrow {
+    font-family: var(--mono);
+    font-size: 0.62rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--tertiary);
+    margin-bottom: 0.7rem;
+}
+
+.panel-prompt {
+    font-size: 1.15rem;
+    font-weight: 300;
+    color: var(--text);
+    margin-bottom: 0.9rem;
+}
+
+.panel-field {
+    min-height: 5.2rem;
+    padding: 0.8rem 0.95rem;
+    background: var(--glass-fill);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-card);
+    color: var(--tertiary);
+    font-size: 0.9rem;
+    margin-bottom: 1.2rem;
+}
+
+.panel-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    z-index: 1;
+}
+
+.panel-dots {
+    display: flex;
+    gap: 10px;
+}
+
+.panel-dots span {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.15);
+}
+
+.panel-dots span.on {
+    background: rgba(255, 255, 255, 0.85);
+    transform: scale(1.2);
+}
+
+.panel-next {
+    padding: 0.5rem 1.3rem;
+    background: var(--button-fill);
+    border: 1px solid var(--button-border);
+    border-radius: var(--radius-button);
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--text);
+}
+
+/* The app breathes on a six-second cycle; so does the panel. */
+@media (prefers-reduced-motion: no-preference) {
+    .panel {
+        animation: breathe 6s ease-in-out infinite;
+    }
+
+    @keyframes breathe {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.012); }
+    }
+}
+
+.hero-caption {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-align: center;
+    color: var(--tertiary);
+    margin-top: 1.4rem;
+}
+
+/* ---------- Philosophy ---------- */
+
+.philosophy p {
+    margin-bottom: 1.25rem;
+}
+
+.philosophy em {
+    font-style: italic;
+    color: var(--text);
+}
+
+.philosophy strong {
+    font-weight: 500;
+}
+
+.emphasis {
+    font-size: 1.1rem;
+    font-weight: 300;
+    color: var(--text);
+    margin-top: 2rem;
+    padding-left: 1rem;
+    border-left: 2px solid rgba(163, 120, 133, 0.4);
+}
+
+/* ---------- Rhythm ---------- */
+
+.flow {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.moment {
+    flex: 1;
+    padding: 1.5rem;
+    background: var(--glass-fill);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-card);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Each moment carries its mood as a thin band of light along the top edge —
+   dusk rose for the evening, morning slate for the pick up. */
+.moment::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--mood), transparent);
+    opacity: 0.7;
+}
+
+.moment.evening { --mood: var(--rose); }
+.moment.morning { --mood: var(--slate); }
+
+.moment .time {
+    display: block;
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: lowercase;
+    color: var(--tertiary);
+    margin-bottom: 0.3rem;
+}
+
+.moment .action {
+    display: block;
+    font-size: 1.2rem;
+    font-weight: 400;
+    color: var(--text);
+    margin-bottom: 0.75rem;
+}
+
+.moment p {
+    font-size: 0.9rem;
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+.arrow {
+    width: 1px;
+    height: 24px;
+    background: var(--glass-border);
+    margin: 0 auto;
+}
+
+/* ---------- Features ---------- */
+
+.features ul {
+    list-style: none;
+}
+
+.features li {
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--glass-border);
+    font-size: 0.95rem;
+    color: var(--muted);
+    transition: color 0.3s ease;
+}
+
+.features li:hover {
+    color: var(--text);
+}
+
+.features li:last-child {
+    border-bottom: none;
+}
+
+/* ---------- Privacy ---------- */
+
+.privacy p {
+    margin-bottom: 1rem;
+    font-size: 0.95rem;
+    color: var(--muted);
+}
+
+.privacy .emphasis {
+    font-size: 1rem;
+    font-weight: 400;
+    color: var(--text);
+}
+
+/* ---------- Download ---------- */
+
+.download {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    text-align: center;
+    align-items: center;
+}
+
+.coming-soon {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    color: var(--tertiary);
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+}
+
+.button {
+    display: inline-block;
+    padding: 0.85rem 2rem;
+    background: var(--button-fill);
+    color: var(--text);
+    text-decoration: none;
+    border: 1px solid var(--button-border);
+    border-radius: var(--radius-button);
+    font-size: 0.95rem;
+    font-weight: 500;
+    font-family: inherit;
+    cursor: pointer;
+    transition: background 0.3s ease, border-color 0.3s ease;
+}
+
+.button:hover {
+    background: rgba(255, 255, 255, 0.16);
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+.button:focus-visible {
+    outline: 2px solid var(--rose);
+    outline-offset: 3px;
+}
+
+.button.secondary {
+    background: transparent;
+    border-color: var(--glass-border);
+    color: var(--muted);
+}
+
+.button.secondary:hover {
+    border-color: var(--button-border);
+    color: var(--text);
+}
+
+.button:disabled {
+    opacity: 0.45;
+    cursor: default;
+}
+
+.button:disabled:hover {
+    background: var(--button-fill);
+    border-color: var(--button-border);
+}
+
+.button.secondary:disabled:hover {
+    background: transparent;
+    border-color: var(--glass-border);
+    color: var(--muted);
+}
+
+/* ---------- Page links / footer ---------- */
+
+.help-link {
+    text-align: center;
+    margin-top: 3rem;
+    display: flex;
+    gap: 1.75rem;
+    justify-content: center;
+}
+
+.help-link a {
+    color: var(--tertiary);
+    text-decoration: none;
+    font-size: 0.85rem;
+    transition: color 0.3s ease;
+}
+
+.help-link a:hover {
+    color: var(--text);
+}
+
+.help-link a:focus-visible {
+    outline: 2px solid var(--rose);
+    outline-offset: 3px;
+}
+
+footer {
+    margin-top: 5rem;
+    text-align: center;
+    color: var(--tertiary);
+    font-size: 0.8rem;
+}
+
+.divider {
+    border: none;
+    height: 1px;
+    background: var(--glass-border);
+    margin: 3rem 0;
+}
+
+/* ---------- Help & privacy pages ---------- */
+
+.help-section {
+    margin-bottom: 2rem;
+}
+
+.help-content {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.help-item h3 {
+    font-size: 1rem;
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+    color: var(--text);
+}
+
+.help-item p {
+    font-size: 0.95rem;
+    color: var(--muted);
+    margin-bottom: 0.75rem;
+}
+
+.help-item p:last-child {
+    margin-bottom: 0;
+}
+
+.help-item ul {
+    list-style: none;
+    margin: 0.75rem 0;
+}
+
+.help-item li {
+    font-size: 0.95rem;
+    color: var(--muted);
+    padding: 0.4rem 0 0.4rem 1rem;
+    border-left: 2px solid var(--glass-border);
+}
+
+.help-item li strong {
+    color: var(--text);
+    font-weight: 500;
+}
+
+.help-item a {
+    color: var(--text);
+}
+
+/* ---------- Responsive ---------- */
+
+@media (min-width: 500px) {
+    .flow {
+        flex-direction: row;
+        align-items: stretch;
+    }
+
+    .arrow {
+        width: 32px;
+        height: 1px;
+        margin-top: 3rem;
+    }
+
+    .download {
+        flex-direction: row;
+        justify-content: center;
+    }
+
+    .coming-soon {
+        width: 100%;
+        margin-bottom: 0.25rem;
+    }
+}

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Close — Let go of today</title>
+    <meta name="description" content="A minimal app for the daily cognitive hand-off between today and tomorrow. Let go of unfinished thoughts. Pick them up refreshed.">
+    <meta name="theme-color" content="#141419">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="icon.svg" type="image/svg+xml">
+</head>
+<body>
+    <main>
+        <header>
+            <div class="icon" aria-hidden="true">
+                <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M50 95 L50 55" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity="0.4"/>
+                    <circle cx="50" cy="50" r="4" fill="currentColor" opacity="0.6"/>
+                    <g stroke="currentColor" stroke-width="1" stroke-linecap="round" opacity="0.5">
+                        <line x1="50" y1="50" x2="50" y2="30"/><line x1="50" y1="50" x2="35" y2="35"/>
+                        <line x1="50" y1="50" x2="65" y2="35"/><line x1="50" y1="50" x2="30" y2="45"/>
+                        <line x1="50" y1="50" x2="70" y2="45"/><line x1="50" y1="50" x2="32" y2="55"/>
+                        <line x1="50" y1="50" x2="68" y2="55"/><line x1="50" y1="50" x2="40" y2="62"/>
+                        <line x1="50" y1="50" x2="60" y2="62"/>
+                    </g>
+                    <g fill="currentColor" opacity="0.7">
+                        <circle cx="50" cy="28" r="3"/><circle cx="33" cy="33" r="3"/><circle cx="67" cy="33" r="3"/>
+                        <circle cx="28" cy="44" r="2.5"/><circle cx="72" cy="44" r="2.5"/>
+                        <circle cx="30" cy="56" r="2.5"/><circle cx="70" cy="56" r="2.5"/>
+                        <circle cx="38" cy="64" r="2"/><circle cx="62" cy="64" r="2"/>
+                    </g>
+                    <g opacity="0.4">
+                        <circle cx="82" cy="22" r="2" fill="currentColor"/>
+                        <line x1="82" y1="22" x2="78" y2="28" stroke="currentColor" stroke-width="0.75"/>
+                        <circle cx="75" cy="12" r="1.5" fill="currentColor"/>
+                        <line x1="75" y1="12" x2="73" y2="17" stroke="currentColor" stroke-width="0.75"/>
+                        <circle cx="88" cy="35" r="1.5" fill="currentColor"/>
+                        <line x1="88" y1="35" x2="85" y2="39" stroke="currentColor" stroke-width="0.75"/>
+                    </g>
+                </svg>
+            </div>
+            <h1>Close</h1>
+            <p class="tagline">let go of today</p>
+        </header>
+
+        <section class="hero">
+            <div class="panel" role="img" aria-label="The Close panel in its evening state: a prompt asking what you left unfinished, with a space to write and a Next button.">
+                <div class="panel-handle" aria-hidden="true"></div>
+                <div class="panel-day">friday</div>
+                <div class="panel-title">Let go</div>
+                <div class="panel-eyebrow">Unfinished</div>
+                <div class="panel-prompt">What did you leave unfinished?</div>
+                <div class="panel-field">Type here...</div>
+                <div class="panel-row">
+                    <div class="panel-dots" aria-hidden="true"><span class="on"></span><span></span><span></span></div>
+                    <div class="panel-next">Next</div>
+                </div>
+            </div>
+            <p class="hero-caption">one minute, each evening</p>
+        </section>
+
+        <section class="philosophy">
+            <p>
+                Your mind doesn't stop when you do. Unfinished tasks linger.
+                Tomorrow's obligations intrude. Worries circle.
+            </p>
+            <p>
+                This is the <em>Zeigarnik Effect</em> — the mind's tendency to
+                hold onto incomplete thoughts, keeping them active, keeping you awake.
+            </p>
+            <p>
+                <strong>Close</strong> gives these thoughts somewhere to go.
+                Write them down. Hand them off. Let tomorrow-you handle them.
+            </p>
+            <p class="emphasis">
+                The act of capture is the act of release.
+            </p>
+        </section>
+
+        <section class="rhythm">
+            <h2>The rhythm</h2>
+            <div class="flow">
+                <div class="moment evening">
+                    <span class="time">evening</span>
+                    <span class="action">Let go</span>
+                    <p>Three questions. What's unfinished? What must be done tomorrow? What's worrying you?</p>
+                </div>
+                <div class="arrow" aria-hidden="true"></div>
+                <div class="moment morning">
+                    <span class="time">morning</span>
+                    <span class="action">Pick up</span>
+                    <p>Review yesterday's thoughts. Mark resolved. Carry forward what matters.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="features">
+            <h2>Designed for calm</h2>
+            <ul>
+                <li>No accounts. No cloud lock-in. Your thoughts stay yours.</li>
+                <li>Weekday mode for work-life boundaries.</li>
+                <li>Gentle notifications at your chosen times.</li>
+                <li>Face ID / Touch ID for privacy.</li>
+                <li>iCloud sync across devices.</li>
+                <li>Send tasks to Reminders — silently, in the background.</li>
+                <li>Native on iPhone, iPad, and Mac. Menu bar app on macOS.</li>
+            </ul>
+        </section>
+
+        <section class="privacy">
+            <h2>Your data, your control</h2>
+            <p>
+                Close stores everything locally on your device. There are no servers, no accounts,
+                no third-party services. Your entries never leave your device unless you enable
+                iCloud sync — and even then, they're encrypted end-to-end in your private iCloud container.
+            </p>
+            <p>
+                Old entries are automatically deleted after a short retention period. Nothing lingers
+                longer than it needs to. The app lets go too.
+            </p>
+            <p class="emphasis">
+                Safe for sensitive notes — client matters, confidential work, anything you need to let go of.
+            </p>
+        </section>
+
+        <section class="download">
+            <p class="coming-soon">Coming soon to the App Store</p>
+            <button type="button" class="button" disabled aria-label="Download for iOS — coming soon">Download for iOS</button>
+            <button type="button" class="button secondary" disabled aria-label="Download for Mac — coming soon">Download for Mac</button>
+        </section>
+
+        <nav class="help-link" aria-label="Site">
+            <a href="help.html">Help</a>
+            <a href="privacy.html">Privacy</a>
+        </nav>
+
+        <footer>
+            <p>Close — Let go of today</p>
+        </footer>
+    </main>
+</body>
+</html>

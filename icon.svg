@@ -1,0 +1,48 @@
+<svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Stem -->
+  <path d="M50 95 L50 55" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity="0.4"/>
+
+  <!-- Center of dandelion head -->
+  <circle cx="50" cy="50" r="4" fill="currentColor" opacity="0.6"/>
+
+  <!-- Seed stalks radiating from center -->
+  <g stroke="currentColor" stroke-width="1" stroke-linecap="round" opacity="0.5">
+    <line x1="50" y1="50" x2="50" y2="30"/>
+    <line x1="50" y1="50" x2="35" y2="35"/>
+    <line x1="50" y1="50" x2="65" y2="35"/>
+    <line x1="50" y1="50" x2="30" y2="45"/>
+    <line x1="50" y1="50" x2="70" y2="45"/>
+    <line x1="50" y1="50" x2="32" y2="55"/>
+    <line x1="50" y1="50" x2="68" y2="55"/>
+    <line x1="50" y1="50" x2="40" y2="62"/>
+    <line x1="50" y1="50" x2="60" y2="62"/>
+  </g>
+
+  <!-- Seed puffs at end of stalks -->
+  <g fill="currentColor" opacity="0.7">
+    <circle cx="50" cy="28" r="3"/>
+    <circle cx="33" cy="33" r="3"/>
+    <circle cx="67" cy="33" r="3"/>
+    <circle cx="28" cy="44" r="2.5"/>
+    <circle cx="72" cy="44" r="2.5"/>
+    <circle cx="30" cy="56" r="2.5"/>
+    <circle cx="70" cy="56" r="2.5"/>
+    <circle cx="38" cy="64" r="2"/>
+    <circle cx="62" cy="64" r="2"/>
+  </g>
+
+  <!-- Drifting seeds (letting go) -->
+  <g opacity="0.4">
+    <!-- Seed 1 - drifting up-right -->
+    <circle cx="82" cy="22" r="2" fill="currentColor"/>
+    <line x1="82" y1="22" x2="78" y2="28" stroke="currentColor" stroke-width="0.75"/>
+
+    <!-- Seed 2 - drifting up -->
+    <circle cx="75" cy="12" r="1.5" fill="currentColor"/>
+    <line x1="75" y1="12" x2="73" y2="17" stroke="currentColor" stroke-width="0.75"/>
+
+    <!-- Seed 3 - drifting far -->
+    <circle cx="88" cy="35" r="1.5" fill="currentColor"/>
+    <line x1="88" y1="35" x2="85" y2="39" stroke="currentColor" stroke-width="0.75"/>
+  </g>
+</svg>
